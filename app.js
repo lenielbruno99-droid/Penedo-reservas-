@@ -123,6 +123,18 @@ const POUSADAS = [
     cena:0
   },
   {
+    id:"refugio-sauna", nome:"Refúgio Rústico com Sauna", tipo:"Casa · até 6 pessoas",
+    local:"Penedo-RJ, ar puro da montanha",
+    desc:"Casa de dois andares em estilo rústico colonial, perfeita para casais ou famílias. Tem sauna, varanda com rede, cozinha externa com churrasqueira e fogão a lenha, e aceita pets. Os dois quartos ficam no andar de cima.",
+    cat:"casas",
+    comodidades:["2 quartos","Até 6 pessoas","2 banheiros","Sauna","Churrasqueira","Fogão a lenha","Varanda com rede","Aceita pets","Wi-Fi e TV com streaming","Máquina de lavar","Estacionamento grátis"],
+    fotos:[],
+    quartos:[],
+    capa:"fotos/refugio/f01.jpg",
+    galeria:Array.from({length:16},(_,i)=>`fotos/refugio/f${String(i+1).padStart(2,"0")}.jpg`),
+    cena:0
+  },
+  {
     id:"canto-da-montanha", nome:"Canto da Montanha", tipo:"Casa · até 8 pessoas",
     local:"A 2 km do centro, uns 10 minutos a pé da Praça Finlândia",
     desc:"Chalé encantador com piscina e churrasqueira privativas, pra aproveitar Penedo com a família e os amigos.",
