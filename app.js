@@ -147,6 +147,18 @@ const POUSADAS = [
     cena:0
   },
   {
+    id:"casa-centro-sauna", nome:"Casa com Piscina e Sauna no Centro", tipo:"Casa · até 10 pessoas",
+    local:"No centro de Penedo",
+    desc:"Casa ampla no centro de Penedo, com piscina, sauna, churrasqueira e lareira, num terreno gramado cheio de verde. São 3 quartos e 3 banheiros, com espaço para até 10 pessoas.",
+    cat:"casas",
+    comodidades:["3 quartos","3 banheiros","Até 10 pessoas","Piscina","Sauna","Churrasqueira","Lareira","No centro"],
+    fotos:[],
+    quartos:[],
+    capa:"fotos/centro10/t02.jpg",
+    galeria:Array.from({length:32},(_,i)=>`fotos/centro10/t${String(i+1).padStart(2,"0")}.jpg`),
+    cena:0
+  },
+  {
     id:"canto-da-montanha", nome:"Canto da Montanha", tipo:"Casa · até 8 pessoas",
     local:"A 2 km do centro, uns 10 minutos a pé da Praça Finlândia",
     desc:"Chalé encantador com piscina e churrasqueira privativas, pra aproveitar Penedo com a família e os amigos.",
