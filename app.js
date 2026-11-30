@@ -135,6 +135,18 @@ const POUSADAS = [
     cena:0
   },
   {
+    id:"casa-azul", nome:"Casa Azul com Piscina", tipo:"Casa · até 7 pessoas",
+    local:"A uns 20 minutos a pé do centro de Penedo",
+    desc:"Casa térrea e aconchegante com piscina privativa, varanda com rede e jardim cercado. Tem 2 quartos, sala, cozinha equipada e churrasqueira.",
+    cat:"casas",
+    comodidades:["2 quartos","Até 7 pessoas","Sala","Cozinha equipada","Churrasqueira","Piscina privativa","Varanda com rede","Jardim cercado"],
+    fotos:[],
+    quartos:[],
+    capa:"fotos/azul/z03.jpg",
+    galeria:Array.from({length:22},(_,i)=>`fotos/azul/z${String(i+1).padStart(2,"0")}.jpg`),
+    cena:0
+  },
+  {
     id:"canto-da-montanha", nome:"Canto da Montanha", tipo:"Casa · até 8 pessoas",
     local:"A 2 km do centro, uns 10 minutos a pé da Praça Finlândia",
     desc:"Chalé encantador com piscina e churrasqueira privativas, pra aproveitar Penedo com a família e os amigos.",
