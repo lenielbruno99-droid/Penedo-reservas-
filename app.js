@@ -159,6 +159,42 @@ const POUSADAS = [
     cena:0
   },
   {
+    id:"casa-vista-serra", nome:"Casa com Vista para a Serra", tipo:"Casa · até 8 pessoas",
+    local:"Bairro tranquilo, a 5 minutos do Centrinho e a 7 minutos da primeira cachoeira",
+    desc:"Casa aconchegante com uma das vistas mais bonitas da Serra da Mantiqueira. Toda no térreo, sem escadas, com sala de dois ambientes, cozinha americana e área gourmet com churrasqueira e ducha. Aceita pets.",
+    cat:"casas",
+    comodidades:["3 quartos", "Até 8 pessoas", "2 banheiros", "Vista para as montanhas", "Área gourmet com churrasqueira", "Ducha", "Ar-condicionado", "Wi-Fi e TV", "Aceita pets", "Garagem", "Sem escadas"],
+    fotos:[],
+    quartos:[],
+    capa:"fotos/vista/v01.jpg",
+    galeria:Array.from({length:26},(_,i)=>`fotos/vista/v${String(i+1).padStart(2,"0")}.jpg`),
+    cena:0
+  },
+  {
+    id:"casa-piscina-4-quartos", nome:"Casa com Piscina e 4 Quartos", tipo:"Casa · até 7 pessoas",
+    local:"Penedo-RJ",
+    desc:"Conforto, lazer e espaço para toda a família. Piscina privativa e espaço gourmet completo para churrascos ao ar livre. São 4 quartos com ventilador, duas salas e duas cozinhas, uma em cada andar. Roupa de cama e toalhas inclusas.",
+    cat:"casas",
+    comodidades:["4 quartos", "Até 7 pessoas", "2 banheiros", "Piscina privativa", "Espaço gourmet", "2 cozinhas", "2 salas", "Lavanderia", "Wi-Fi", "Garagem para 2 carros", "Roupa de cama e toalhas"],
+    fotos:[],
+    quartos:[],
+    capa:"fotos/casa4/w01.jpg",
+    galeria:Array.from({length:21},(_,i)=>`fotos/casa4/w${String(i+1).padStart(2,"0")}.jpg`),
+    cena:0
+  },
+  {
+    id:"chale-lareira-cachoeira", nome:"Chalé com Lareira perto da Cachoeira", tipo:"Chalé · até 10 pessoas",
+    local:"A menos de 500 m da Cachoeira Três Bacias e a 15 minutos do centro",
+    desc:"Chalé aconchegante e calmo no meio da mata, perfeito para descansar com a família. Tem lareira na sala para os dias de frio, Wi-Fi na casa toda e um quintal enorme para guardar o carro.",
+    cat:"casas",
+    comodidades:["3 quartos", "Até 10 pessoas", "3 banheiros e lavabo", "Lareira", "Vista para a mata", "Wi-Fi", "Estacionamento no quintal", "Perto da cachoeira"],
+    fotos:[],
+    quartos:[],
+    capa:"fotos/chalelareira/l01.jpg",
+    galeria:Array.from({length:15},(_,i)=>`fotos/chalelareira/l${String(i+1).padStart(2,"0")}.jpg`),
+    cena:0
+  },
+  {
     id:"canto-da-montanha", nome:"Canto da Montanha", tipo:"Casa · até 8 pessoas",
     local:"A 2 km do centro, uns 10 minutos a pé da Praça Finlândia",
     desc:"Chalé encantador com piscina e churrasqueira privativas, pra aproveitar Penedo com a família e os amigos.",
@@ -216,6 +252,18 @@ const POUSADAS = [
     quartos:[],
     capa:"fotos/apto05/b01.jpg",
     galeria:Array.from({length:16},(_,i)=>`fotos/apto05/b${String(i+1).padStart(2,"0")}.jpg`),
+    cena:0
+  },
+  {
+    id:"suites-vista-serra", nome:"Suítes com Vista para a Serra", tipo:"Suíte · até 2 pessoas",
+    local:"Bairro tranquilo, a 5 minutos do Centrinho e a 7 minutos da primeira cachoeira",
+    desc:"Suítes com privacidade, silêncio e uma vista linda da natureza. Cada uma tem duas camas de solteiro que viram uma cama queen, ar-condicionado, TV, frigobar, micro-ondas, banheiro privativo e varanda com rede. Área gourmet com ducha para os hóspedes. Não inclui café da manhã.",
+    cat:"apartamentos",
+    comodidades:["Até 2 pessoas", "Cama queen ou 2 de solteiro", "Banheiro privativo", "Ar-condicionado", "TV", "Frigobar e micro-ondas", "Varanda com rede", "Área gourmet com ducha", "Sem café da manhã"],
+    fotos:[],
+    quartos:[],
+    capa:"fotos/suitesvista/q01.jpg",
+    galeria:Array.from({length:16},(_,i)=>`fotos/suitesvista/q${String(i+1).padStart(2,"0")}.jpg`),
     cena:0
   }
 ];
