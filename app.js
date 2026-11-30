@@ -111,6 +111,18 @@ const POUSADAS = [
     cena:0
   },
   {
+    id:"dois-chales-centro", nome:"Casa com Dois Chalés no Centro", tipo:"Casa · até 12 pessoas",
+    local:"No centro de Penedo, pertinho de tudo",
+    desc:"Conforto, espaço e lazer para reunir a família ou os amigos. São dois chalés no mesmo terreno, um com 2 quartos e outro com 1 quarto, com piscina, área gourmet com churrasqueira e sauna. Tudo em uma localização privilegiada.",
+    cat:"casas",
+    comodidades:["2 chalés","3 quartos","Até 12 pessoas","3 banheiros","Piscina","Área gourmet com churrasqueira","Sauna e ducha","Estacionamento"],
+    fotos:[],
+    quartos:[],
+    capa:"fotos/dois/e01.jpg",
+    galeria:Array.from({length:21},(_,i)=>`fotos/dois/e${String(i+1).padStart(2,"0")}.jpg`),
+    cena:0
+  },
+  {
     id:"canto-da-montanha", nome:"Canto da Montanha", tipo:"Casa · até 8 pessoas",
     local:"A 2 km do centro, uns 10 minutos a pé da Praça Finlândia",
     desc:"Chalé encantador com piscina e churrasqueira privativas, pra aproveitar Penedo com a família e os amigos.",
