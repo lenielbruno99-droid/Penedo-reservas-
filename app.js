@@ -99,6 +99,18 @@ const POUSADAS = [
     cena:0
   },
   {
+    id:"chale-piscina", nome:"Chalé com Piscina Privativa", tipo:"Chalé · até 8 pessoas",
+    local:"Logo após a Pousada Bela Vista, a uns 15 minutos a pé da Praça Finlândia",
+    desc:"Chalé cercado de verde, com piscina privativa e uma varanda gourmet com cozinha completa, churrasqueira e lareira. São 2 suítes, uma no térreo e outra no andar de cima, cada uma com 2 camas de casal.",
+    cat:"casas",
+    comodidades:["2 suítes","Até 8 pessoas","3 banheiros","Piscina privativa","Varanda gourmet","Cozinha completa","Churrasqueira","Lareira","Ar-condicionado em uma suíte","Estacionamento para 2 carros"],
+    fotos:[],
+    quartos:[],
+    capa:"fotos/chale/h01.jpg",
+    galeria:Array.from({length:42},(_,i)=>`fotos/chale/h${String(i+1).padStart(2,"0")}.jpg`),
+    cena:0
+  },
+  {
     id:"canto-da-montanha", nome:"Canto da Montanha", tipo:"Casa · até 8 pessoas",
     local:"A 2 km do centro, uns 10 minutos a pé da Praça Finlândia",
     desc:"Chalé encantador com piscina e churrasqueira privativas, pra aproveitar Penedo com a família e os amigos.",
