@@ -360,6 +360,9 @@ footer a.ig-link svg{width:20px;height:20px;fill:currentColor;flex:none}
 .tur-fim{border-top:1px solid var(--line);padding-top:16px}
 .tur-frase{font-family:var(--display);font-size:1.2rem;color:var(--forest)}
 .tur-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+.tur-foto{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin:12px 0 16px}
+.tur-grid ul{margin:0;padding-left:18px;font-size:.95rem}
+.tur-grid li{margin-bottom:6px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -432,8 +435,8 @@ footer a.ig-link svg{width:20px;height:20px;fill:currentColor;flex:none}
     <div class="sec-head"><span class="eyebrow">Além da hospedagem</span><h2>Turismo e experiências em Penedo</h2></div>
     <div class="serv-grid">
       <a class="serv" data-abre="tur-info" href="#tur-info" aria-expanded="false" aria-controls="tur-info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Informações turísticas</b><small>O que ver, onde comer e como chegar</small></a>
-      <a class="serv" data-wa-msg="quero saber sobre passeios e atrações em Penedo" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Passeios e atrações</b><small>Cachoeiras, Pequena Finlândia e mais</small></a>
-      <a class="serv" data-wa-msg="quero dicas e um roteiro para minha viagem a Penedo" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg><b>Dicas e roteiros</b><small>Um roteiro pensado pra sua viagem</small></a>
+      <a class="serv" data-abre="tur-passeios" href="#tur-passeios" aria-expanded="false" aria-controls="tur-passeios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Passeios e atrações</b><small>Cachoeiras, Pequena Finlândia e mais</small></a>
+      <a class="serv" data-abre="tur-dicas" href="#tur-dicas" aria-expanded="false" aria-controls="tur-dicas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg><b>Dicas e roteiros</b><small>Um roteiro pensado pra sua viagem</small></a>
     </div>
     <article class="tur-painel" id="tur-info" hidden>
       <button class="tur-x" type="button" data-fecha="tur-info" aria-label="Fechar">×</button>
@@ -452,6 +455,36 @@ footer a.ig-link svg{width:20px;height:20px;fill:currentColor;flex:none}
         <p><b>❤️ Penedo espera por você!</b> Seja para um fim de semana romântico, férias em família ou alguns dias de descanso, Penedo tem sempre algo especial para oferecer. Conte com o Penedo Reservas Turismo para encontrar sua hospedagem e ajudar a organizar sua viagem.</p>
         <p class="tur-frase">Você escolhe o destino. Eu cuido da sua reserva!</p>
         <a class="btn btn-wa" data-wa-msg="quero ajuda para organizar minha viagem a Penedo" href="#" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg>Fale com a Jussara</a>
+      </div>
+    </article>
+    <article class="tur-painel" id="tur-passeios" hidden>
+      <button class="tur-x" type="button" data-fecha="tur-passeios" aria-label="Fechar">×</button>
+      <span class="eyebrow">Passeios e atrações</span>
+      <h3>Passeios e atrações em Penedo</h3>
+      <img class="tur-foto" src="/fotos/turismo/cachoeira.jpg" alt="Cachoeira em meio à Mata Atlântica, na região de Penedo" loading="lazy">
+      <p>Penedo oferece atrações para todos os gostos! Seja para passear pelo centrinho, conhecer a cultura finlandesa, aproveitar as cachoeiras ou curtir momentos de aventura em meio à natureza, sempre há algo especial para descobrir.</p>
+      <div class="tur-grid">
+        <section><h4>🏘️ Pequena Finlândia</h4><p>Um dos lugares mais conhecidos de Penedo, com arquitetura inspirada nas vilas finlandesas, lojas, artesanato, chocolaterias e restaurantes.</p></section><section><h4>🎅 Casa do Papai Noel</h4><p>Uma atração encantadora, especialmente para as crianças, que leva os visitantes ao mundo mágico do Natal.</p></section><section><h4>🍫 Fábricas e lojas de chocolate</h4><p>Penedo é conhecido por suas chocolaterias, onde é possível encontrar chocolates artesanais, doces e delícias para aproveitar durante o passeio.</p></section><section><h4>💦 Cachoeira de Deus</h4><p>Uma das cachoeiras mais conhecidas da região, cercada pela Mata Atlântica e ideal para quem gosta de natureza.</p></section><section><h4>🌿 Três Cachoeiras</h4><p>Um conjunto de quedas d'água e poços naturais que proporciona contato com a natureza.</p></section><section><h4>💎 Poço das Esmeraldas</h4><p>Um lugar de águas naturais e paisagem encantadora, procurado por quem gosta de tranquilidade e contato com a natureza.</p></section><section><h4>💧 Três Bacias</h4><p>Um atrativo natural conhecido por suas formações de pedra e piscinas naturais.</p></section><section><h4>🏛️ Museu Finlandês Dona Eva Hilden</h4><p>Uma oportunidade de conhecer a história e a cultura dos imigrantes finlandeses que colonizaram Penedo.</p></section><section><h4>🏞️ Parque Nacional do Itatiaia</h4><p>Próximo a Penedo, oferece cachoeiras, trilhas, paisagens de montanha e contato com uma rica diversidade natural.</p></section><section><h4>🚙 Passeios de buggy e aventura</h4><p>Para quem gosta de emoção, existem opções de passeios de buggy, jipe e outras atividades na região.</p></section>
+      </div>
+      <div class="tur-fim">
+        <p>Penedo tem muito para oferecer! Escolha seus passeios, aproveite cada momento e descubra os encantos da nossa região.</p>
+        <a class="btn btn-wa" data-wa-msg="quero dicas de passeios em Penedo" href="#" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg>Pedir dicas de passeios</a>
+      </div>
+    </article>
+    <article class="tur-painel" id="tur-dicas" hidden>
+      <button class="tur-x" type="button" data-fecha="tur-dicas" aria-label="Fechar">×</button>
+      <span class="eyebrow">Dicas e roteiros</span>
+      <h3>Dicas e roteiros</h3>
+      <p>Está planejando conhecer Penedo? Preparamos algumas dicas para você aproveitar cada momento da sua viagem!</p>
+      <div class="tur-grid">
+        <section><h4>☀️ Roteiro de 1 dia</h4><ul><li>Passeie pelo centrinho de Penedo e conheça a Pequena Finlândia.</li><li>Visite as lojas de chocolate e artesanato.</li><li>Aproveite um almoço em um dos restaurantes da região.</li><li>Termine o dia com um passeio tranquilo pelo centro.</li></ul></section>
+        <section><h4>🗓️ Roteiro de fim de semana</h4><p><b>1º dia:</b> conheça o centro de Penedo, a Pequena Finlândia, as chocolaterias e os restaurantes.</p><p><b>2º dia:</b> reserve um tempo para conhecer as cachoeiras, curtir a natureza e aproveitar a tranquilidade da região.</p></section>
+        <section><h4>🧭 Roteiro de 3 dias ou mais</h4><p>Além dos passeios tradicionais de Penedo, você pode explorar outras atrações da região, conhecer lugares próximos e aproveitar sua hospedagem com mais calma.</p></section>
+        <section><h4>✅ Dicas para sua viagem</h4><ul><li>Em feriados e datas especiais, faça sua reserva com antecedência.</li><li>Leve roupas confortáveis para caminhar e conhecer as cachoeiras.</li><li>No inverno, traga agasalhos: as noites costumam ser mais frias.</li><li>Consulte previamente as condições de acesso e funcionamento das atrações.</li><li>Aproveite a gastronomia, o clima de montanha e o charme de Penedo sem pressa!</li></ul></section>
+      </div>
+      <div class="tur-fim">
+        <p class="tur-frase">Penedo tem sempre um cantinho especial esperando por você. ❤️</p>
+        <a class="btn btn-wa" data-wa-msg="quero ajuda para montar o roteiro da minha viagem a Penedo" href="#" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg>Montar meu roteiro com a Jussara</a>
       </div>
     </article>
   </div>
