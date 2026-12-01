@@ -346,6 +346,20 @@ footer a.ig-link svg{width:20px;height:20px;fill:currentColor;flex:none}
 .dest-box p{margin:0;opacity:.92;line-height:1.55}
 .dest-box .go{align-self:flex-start;margin-top:6px;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1f2a22;font-weight:700;padding:11px 18px;border-radius:999px}
 @media (min-width:860px){.dest-box{min-height:400px}.dest-box .in{padding:40px}}
+/* painel de turismo */
+.serv[aria-expanded="true"]{border-color:var(--forest);box-shadow:0 0 0 2px var(--forest) inset}
+.tur-painel{position:relative;margin-top:16px;padding:28px clamp(18px,4vw,40px);border:1.5px solid var(--line);border-radius:var(--r);background:var(--surface);line-height:1.65}
+.tur-painel h3{font-family:var(--display);font-size:clamp(1.4rem,3vw,1.9rem);margin:6px 0 2px}
+.tur-painel .tur-lead{color:var(--wood);font-weight:600;margin:0 0 14px}
+.tur-painel p{margin:0 0 12px}
+.tur-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+@media (max-width:760px){.tur-grid{grid-template-columns:1fr}}
+.tur-grid section{padding:16px 18px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.tur-grid h4{font-family:var(--display);font-size:1.05rem;margin:0 0 8px}
+.tur-grid p{font-size:.95rem;margin:0 0 8px}
+.tur-fim{border-top:1px solid var(--line);padding-top:16px}
+.tur-frase{font-family:var(--display);font-size:1.2rem;color:var(--forest)}
+.tur-x{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -417,10 +431,29 @@ footer a.ig-link svg{width:20px;height:20px;fill:currentColor;flex:none}
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">Além da hospedagem</span><h2>Turismo e experiências em Penedo</h2></div>
     <div class="serv-grid">
-      <a class="serv" data-wa-msg="quero ajuda com informações turísticas de Penedo" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Informações turísticas</b><small>O que ver, onde comer e como chegar</small></a>
+      <a class="serv" data-abre="tur-info" href="#tur-info" aria-expanded="false" aria-controls="tur-info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Informações turísticas</b><small>O que ver, onde comer e como chegar</small></a>
       <a class="serv" data-wa-msg="quero saber sobre passeios e atrações em Penedo" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Passeios e atrações</b><small>Cachoeiras, Pequena Finlândia e mais</small></a>
       <a class="serv" data-wa-msg="quero dicas e um roteiro para minha viagem a Penedo" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7Z"/></svg><b>Dicas e roteiros</b><small>Um roteiro pensado pra sua viagem</small></a>
     </div>
+    <article class="tur-painel" id="tur-info" hidden>
+      <button class="tur-x" type="button" data-fecha="tur-info" aria-label="Fechar">×</button>
+      <span class="eyebrow">Informações turísticas</span>
+      <h3>Conheça Penedo – RJ</h3>
+      <p class="tur-lead">Um destino encantador na Serra da Mantiqueira</p>
+      <p>Penedo é um charmoso distrito do município de Itatiaia, no sul do estado do Rio de Janeiro. Cercado pela natureza da Serra da Mantiqueira, é um destino que encanta visitantes com suas paisagens, clima de montanha, gastronomia e a influência da cultura finlandesa.</p>
+      <p>Com ruas acolhedoras, chocolaterias, restaurantes, cafés, lojas e belas áreas naturais, Penedo oferece experiências para casais, famílias e grupos de amigos. É o lugar ideal para quem busca descanso, contato com a natureza, boa gastronomia e momentos especiais.</p>
+      <div class="tur-grid">
+        <section><h4>📍 Onde fica Penedo?</h4><p>Penedo está localizado no município de Itatiaia, próximo à Rodovia Presidente Dutra, entre as cidades do Rio de Janeiro e São Paulo. Seu acesso principal é pela Rodovia RJ-163.</p></section>
+        <section><h4>🚗 Como chegar?</h4><p><b>Saindo do Rio de Janeiro:</b> o acesso é feito pela Rodovia Presidente Dutra (BR-116), seguindo em direção a Itatiaia e utilizando a saída para Penedo.</p><p><b>Saindo de São Paulo:</b> siga pela Rodovia Presidente Dutra em direção ao Rio de Janeiro e acesse a saída para Penedo, em Itatiaia.</p></section>
+        <section><h4>🌲 Um pouco da história</h4><p>Penedo tem uma história especial, marcada pela imigração finlandesa iniciada em 1929. Os costumes, a arquitetura e as tradições dos primeiros imigrantes ajudaram a construir a identidade cultural do distrito, que até hoje preserva essa influência.</p></section>
+        <section><h4>🌤️ Melhor época para visitar</h4><p>Penedo é um destino agradável durante todo o ano. No inverno, o clima de serra convida a aproveitar o aconchego das pousadas, os restaurantes e os passeios românticos. Na primavera e no verão, as cachoeiras e a natureza tornam-se excelentes opções para quem gosta de atividades ao ar livre. Em dezembro, a decoração natalina e a atmosfera da Pequena Finlândia deixam a cidade ainda mais especial.</p></section>
+      </div>
+      <div class="tur-fim">
+        <p><b>❤️ Penedo espera por você!</b> Seja para um fim de semana romântico, férias em família ou alguns dias de descanso, Penedo tem sempre algo especial para oferecer. Conte com o Penedo Reservas Turismo para encontrar sua hospedagem e ajudar a organizar sua viagem.</p>
+        <p class="tur-frase">Você escolhe o destino. Eu cuido da sua reserva!</p>
+        <a class="btn btn-wa" data-wa-msg="quero ajuda para organizar minha viagem a Penedo" href="#" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg>Fale com a Jussara</a>
+      </div>
+    </article>
   </div>
 </section>
 

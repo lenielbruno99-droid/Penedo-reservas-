@@ -325,6 +325,10 @@ function render(){
 let lbFotos=[],lbI=0;
 function lbShow(){const d=document.getElementById("lb");d.querySelector("img").src=urlSegura(lbFotos[lbI]);d.querySelector(".ct").textContent=`${lbI+1} de ${lbFotos.length}`;}
 document.addEventListener("click",e=>{
+  const ab=e.target.closest("[data-abre]");
+  if(ab){e.preventDefault();const p=document.getElementById(ab.dataset.abre);if(!p)return;const abrir=p.hidden;p.hidden=!abrir;ab.setAttribute("aria-expanded",String(abrir));if(abrir)p.scrollIntoView({behavior:"smooth",block:"start"});return;}
+  const fe=e.target.closest("[data-fecha]");
+  if(fe){const p=document.getElementById(fe.dataset.fecha);if(p){p.hidden=true;const c=document.querySelector(`[data-abre="${fe.dataset.fecha}"]`);if(c){c.setAttribute("aria-expanded","false");c.scrollIntoView({behavior:"smooth",block:"center"});}}return;}
   const sh=e.target.closest("[data-share]");
   if(sh){compartilhar(sh);return;}
   const b=e.target.closest("[data-g]");
@@ -369,6 +373,7 @@ function desenharCats(){
     return `<button class="cat" type="button" data-c="${c.id}" aria-pressed="${c.id===cat}"><svg viewBox="0 0 24 24" aria-hidden="true">${c.icone}</svg><b>${c.nome}</b><small>${n?`${n} ${n>1?"opções":"opção"}`:"Fale comigo"}</small></button>`;
   }).join("");
 }
+if(document.getElementById("cats")){
 document.getElementById("cats").addEventListener("click",e=>{
   const b=e.target.closest(".cat"); if(!b) return;
   cat=b.dataset.c;
@@ -383,3 +388,4 @@ desenharDestaque();
 desenharCats();
 render();
 if(SOLO){const sec=document.getElementById("cat-title");if(sec)requestAnimationFrame(()=>sec.scrollIntoView());}
+} else { atualizarLinks(); }
