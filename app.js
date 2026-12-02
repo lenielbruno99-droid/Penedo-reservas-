@@ -329,6 +329,8 @@ document.addEventListener("click",e=>{
   if(ab){e.preventDefault();const p=document.getElementById(ab.dataset.abre);if(!p)return;const abrir=p.hidden;document.querySelectorAll(".tur-painel").forEach(x=>{if(x!==p)x.hidden=true;});document.querySelectorAll("[data-abre]").forEach(x=>x.setAttribute("aria-expanded","false"));p.hidden=!abrir;ab.setAttribute("aria-expanded",String(abrir));if(abrir)p.scrollIntoView({behavior:"smooth",block:"start"});return;}
   const fe=e.target.closest("[data-fecha]");
   if(fe){const p=document.getElementById(fe.dataset.fecha);if(p){p.hidden=true;const c=document.querySelector(`[data-abre="${fe.dataset.fecha}"]`);if(c){c.setAttribute("aria-expanded","false");c.scrollIntoView({behavior:"smooth",block:"center"});}}return;}
+  const sd=e.target.closest("[data-share-dica]");
+  if(sd){const D={"tur-info":["informacoes","Conheça Penedo – RJ"],"tur-passeios":["passeios","Passeios e atrações em Penedo"],"tur-dicas":["roteiros","Dicas e roteiros para Penedo"]}[sd.dataset.shareDica];if(D)compartilharLink(sd,`${SITE}/d/${D[0]}`,D[1]);return;}
   const sh=e.target.closest("[data-share]");
   if(sh){compartilhar(sh);return;}
   const b=e.target.closest("[data-g]");
@@ -347,6 +349,15 @@ function atualizarLinks(){
   document.querySelectorAll("[data-p]").forEach(a=>a.href=a.dataset.dest?`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, Jussara! Vi o destaque do mês no site do Penedo Reservas e quero saber das datas do ${a.dataset.p}.`)}`:waLink(a.dataset.p,a.dataset.q));
   document.querySelectorAll("[data-wa-msg]").forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, Jussara! Vi o site do Penedo Reservas Turismo e ${a.dataset.waMsg}.`)}`);
   document.querySelectorAll("[data-wa-cat]").forEach(a=>a.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Olá, Jussara! Vi o site do Penedo Reservas Turismo e quero ver as opções de ${a.dataset.waCat} em Penedo. Pode me mandar?`)}`);
+}
+async function compartilharLink(btn,url,titulo){
+  const lbl=btn.querySelector("span");
+  try{
+    if(navigator.share){await navigator.share({title:titulo,text:titulo,url});return;}
+    await navigator.clipboard.writeText(url);
+    btn.classList.add("ok");lbl.textContent="Link copiado!";
+    setTimeout(()=>{btn.classList.remove("ok");lbl.textContent="Compartilhar";},2200);
+  }catch(_){ if(!navigator.share){window.prompt("Copie o link:",url);} }
 }
 async function compartilhar(btn){
   const p=POUSADAS.find(x=>x.id===btn.dataset.share); if(!p) return;
@@ -389,3 +400,4 @@ desenharCats();
 render();
 if(SOLO){const sec=document.getElementById("cat-title");if(sec)requestAnimationFrame(()=>sec.scrollIntoView());}
 } else { atualizarLinks(); }
+(()=>{const id=document.body.dataset.dica||({"#informacoes":"tur-info","#passeios":"tur-passeios","#roteiros":"tur-dicas"})[location.hash];if(!id)return;const p=document.getElementById(id),c=document.querySelector(`[data-abre="${id}"]`);if(!p)return;p.hidden=false;if(c)c.setAttribute("aria-expanded","true");requestAnimationFrame(()=>p.scrollIntoView({block:"start"}));})();

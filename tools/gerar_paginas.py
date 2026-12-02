@@ -44,3 +44,20 @@ for p in d["P"]:
     s = s.replace("</head><body>", f'</head><body data-solo="{pid}">', 1)
     open(f"h/{pid}.html", "w", encoding="utf-8").write(s)
     print("ok", pid)
+
+# páginas das dicas de turismo (/d/<nome>)
+os.makedirs("d", exist_ok=True)
+DICAS=[("informacoes","tur-info","Conheça Penedo – RJ","Onde fica, como chegar, um pouco da história e a melhor época para visitar Penedo.","portal"),
+       ("passeios","tur-passeios","Passeios e atrações em Penedo","Pequena Finlândia, cachoeiras, chocolaterias, museu e mais: o que fazer em Penedo.","cachoeira"),
+       ("roteiros","tur-dicas","Dicas e roteiros para Penedo","Roteiros de 1 dia, fim de semana e 3 dias, com dicas para aproveitar sua viagem.","pequena-finlandia")]
+for nome,painel,tit,dsc,foto in DICAS:
+    im=ImageOps.fit(Image.open(f"fotos/turismo/{foto}.jpg").convert("RGB"),(1200,630),Image.LANCZOS)
+    im.save(f"og/dica-{nome}.jpg",quality=82,optimize=True,progressive=True)
+    img=f"{SITE}/og/dica-{nome}.jpg"; url=f"{SITE}/d/{nome}"
+    t=html.escape(f"{tit} | Penedo Reservas Turismo",quote=True); de=html.escape(dsc,quote=True)
+    s=base
+    s=re.sub(r"<title>[^<]*</title>",f"<title>{t}</title>",s,count=1)
+    s=meta(s,"description",de,"name"); s=meta(s,"og:title",t); s=meta(s,"og:description",de); s=meta(s,"og:url",url)
+    s=meta(s,"og:image",img); s=meta(s,"og:image:secure_url",img); s=meta(s,"twitter:image",img,"name")
+    s=s.replace("</head><body>",f'</head><body data-dica="{painel}">',1)
+    open(f"d/{nome}.html","w",encoding="utf-8").write(s); print("ok dica",nome)
