@@ -292,9 +292,10 @@ const CENAS = [
   `<path d="M0 220 V120 L90 60 L160 105 L240 40 L330 100 L400 70 V220 Z" fill="var(--m1)"/><path d="M0 220 V160 L120 125 L220 150 L320 118 L400 140 V220 Z" fill="var(--m2)"/><g fill="var(--m3)"><rect x="58" y="120" width="3" height="60"/><path d="M59.5 95 l-14 11 h28Z M59.5 105 l-17 12 h34Z M59.5 116 l-20 13 h40Z"/><rect x="338" y="118" width="3" height="60"/><path d="M339.5 92 l-14 11 h28Z M339.5 102 l-17 12 h34Z M339.5 113 l-20 13 h40Z"/></g><path d="M0 220 V190 L400 182 V220 Z" fill="var(--m3)"/>`,
   `<circle cx="300" cy="70" r="26" fill="#f6d79a" opacity=".9"/><path d="M0 220 V130 L100 85 L190 120 L280 75 L400 115 V220 Z" fill="var(--m1)"/><path d="M0 220 V165 L140 140 L260 160 L400 135 V220 Z" fill="var(--m2)"/><rect x="90" y="182" width="120" height="16" rx="8" fill="#7fc3d6"/><path d="M0 220 V200 L400 196 V220 Z" fill="var(--m3)"/>`
 ];
-let cat="pousadas";
+let cat="";
 function render(){
   const list=document.getElementById("list");
+  if(!SOLO&&!cat){document.getElementById("cat-title").textContent="";list.innerHTML="";atualizarLinks();return;}
   const c=CATEGORIAS.find(x=>x.id===cat);
   const itens=SOLO?POUSADAS.filter(p=>p.id===SOLO):POUSADAS.filter(p=>p.cat===cat).sort((a,b)=>(b.destaque?1:0)-(a.destaque?1:0));
   document.getElementById("cat-title").textContent=SOLO?itens[0].nome:`${c.nome} em Penedo`;
@@ -387,17 +388,20 @@ function desenharCats(){
 if(document.getElementById("cats")){
 document.getElementById("cats").addEventListener("click",e=>{
   const b=e.target.closest(".cat"); if(!b) return;
-  cat=b.dataset.c;
-  if(SOLO){SOLO="";desenharDestaque();try{history.replaceState(null,"","/#"+cat);}catch(_){}}
-  else{try{history.replaceState(null,"","#"+cat);}catch(_){}}
+  const novo=b.dataset.c;
+  if(SOLO){SOLO="";desenharDestaque();try{history.replaceState(null,"","/");}catch(_){}cat=novo;}
+  else cat=(cat===novo)?"":novo;
+  desenharCats();
   render();
+  if(cat){const t=document.getElementById("cat-title");if(t)t.scrollIntoView({behavior:"smooth",block:"start"});}
 });
-const h=(location.hash||"").slice(1);
 if(SOLO) cat=POUSADAS.find(p=>p.id===SOLO).cat;
-else if(CATEGORIAS.some(c=>c.id===h)) cat=h;
 desenharDestaque();
 desenharCats();
 render();
 if(SOLO){const sec=document.getElementById("cat-title");if(sec)requestAnimationFrame(()=>sec.scrollIntoView());}
 } else { atualizarLinks(); }
 (()=>{const id=document.body.dataset.dica||({"#informacoes":"tur-info","#passeios":"tur-passeios","#roteiros":"tur-dicas"})[location.hash];if(!id)return;const p=document.getElementById(id),c=document.querySelector(`[data-abre="${id}"]`);if(!p)return;p.hidden=false;if(c)c.setAttribute("aria-expanded","true");requestAnimationFrame(()=>p.scrollIntoView({block:"start"}));})();
+/* endereço sempre limpo: o link copiado abre o site do começo */
+try{if(location.hash&&!document.body.dataset.dica)history.replaceState(null,"",location.pathname);}catch(_){}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.abre)return;setTimeout(()=>{try{history.replaceState(null,"",location.pathname);}catch(_){}},0);});
